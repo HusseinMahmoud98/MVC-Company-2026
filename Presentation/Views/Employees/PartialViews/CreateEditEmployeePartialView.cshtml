@@ -1,0 +1,121 @@
+﻿@model EmployeeViewModel
+
+@inject IDepartmentService departmentService
+
+@{
+	var Departments = new SelectList(await departmentService.GetAllDepartmentsAsync() as IEnumerable<DepartmentDto>, "Id", nameof(DepartmentDto.Name));
+}
+
+<div class="mb-3 col-6">
+	<label class="form-label" asp-for="Name"></label>
+	<input asp-for="Name" class="form-control" />
+	<span asp-validation-for="Name" class="text-danger"></span>
+</div>
+@* @if (!string.IsNullOrEmpty(Model.ImagePath))
+{
+	<div class="mb-3 col-6">
+		<img src="@Model.ImagePath" alt="Employee Image" class="img-thumbnail w-25" />
+		<button type="submit" name="removeImage" value="true" class="btn btn-danger mt-2">
+			Remove Image
+		</button>
+	</div>
+} *@
+<input type="hidden" asp-for="ImageName" />
+<div class="mb-3 col-6">
+	<label for="Image">Upload  Image</label>
+	<input type="file" asp-for="Image" class="form-control" />
+</div> 
+
+
+	@* <div class="mb-3 col-6">
+		@if (!string.IsNullOrEmpty(Model.ImagePath))
+	{
+		<img src="@Model.ImagePath" alt="Employee Image" class="img-thumbnail w-25" />
+		<button type="submit" name="removeImage" value="true" class="btn btn-danger mt-2">
+			Remove Image
+		</button>
+	}
+	<label class="form-label" asp-for="Image"></label>
+		<input type="file" asp-for="Image" class="form-control" />
+		<span asp-validation-for="Image" class="text-danger"></span>
+		
+	</div>
+
+
+@* <div class="mb-3 col-6">
+	<label class="form-label" asp-for="Image"></label>
+	<input type="file" asp-for="Image" class="form-control" />
+	<span asp-validation-for="Image" class="text-danger"></span>
+</div>
+ *@
+
+
+@* 
+<div class="mb-3 col-6">
+	<img src="@Model.ImagePath" alt="Employee Image" class="img-thumbnail w-25" />
+	<label class="form-label" asp-for="Image"></label>
+	<input asp-for="Image" class="form-control"/> 
+	<span asp-validation-for="Image" class="text-danger"></span>
+</div> *@
+<div class="mb-3 col-6">
+	<label class="form-label" asp-for="Email"></label>
+	<input asp-for="Email" class="form-control" />
+	<span asp-validation-for="Email" class="text-danger"></span>
+</div>
+<div class="mb-3 col-6">
+	<label class="form-label" asp-for="Address"></label>
+	<input asp-for="Address" class="form-control" />
+	<span asp-validation-for="Address" class="text-danger"></span>
+</div>
+<div class="mb-3 col-6">
+	<label class="form-label" asp-for="PhoneNumber" value="Phone Number"></label>
+	<input asp-for="PhoneNumber" class="form-control" />
+	<span asp-validation-for="PhoneNumber" class="text-danger"></span>
+</div>
+<div class="mb-3 col-6">
+	<label class="form-label" asp-for="Age"></label>
+	<input asp-for="Age" class="form-control" />
+	<span asp-validation-for="Age" class="text-danger"></span>
+</div>
+<div class="mb-3 col-6">
+	<label class="form-label" asp-for="HiringDate" value="Hiring Date"></label>
+	<input type="date" asp-for="HiringDate" class="form-control" />
+	<span asp-validation-for="HiringDate" class="text-danger"></span>
+</div>
+<div class="mb-3 col-6">
+	<label class="form-label" asp-for="Salary"></label>
+	<input asp-for="Salary" class="form-control" />
+	<span asp-validation-for="Salary" class="text-danger"></span>
+</div>
+<div class="mb-3 col-6 mt-4">
+	<label class="form-label" asp-for="DepartmentId"></label>
+	<select class="mb-3 col-6" asp-for="DepartmentId" asp-items="Departments">
+		<option value="@null">Choose Department</option>
+	</select>
+	<span asp-validation-for="DepartmentId" class="text-danger"></span>
+</div>
+<div class="form-check mb-3 col-6 mt-4">
+	<input type="checkbox" asp-for="IsActive" class="form-check-input" />
+	<label class="form-label" asp-for="IsActive"></label>
+</div>
+<div class="mb-3 col-6 mx-auto">
+	<label class="form-label" asp-for="Gender">Employee Gender</label>
+	<div>
+		@foreach (var genderOption in @Enum.GetValues<Gender>())
+		{
+			<div class="form-check form-check-inline">
+				<input class="form-check-input" type="radio" asp-for="Gender" value="@genderOption" />
+				<label class="form-check-label">@genderOption</label>
+			</div>
+		}
+	</div>
+	<span asp-validation-for="Gender" class="text-danger"></span>
+</div>
+
+<div class="mb-3 col-6">
+	<label asp-for="EmployeeType" class="form-label">Employee Type</label>
+	<select asp-for="EmployeeType" asp-items="Html.GetEnumSelectList<EmployeeType>()" class="form-select">
+		<option value="">Select Employee Type</option>
+	</select>
+	<span asp-validation-for="EmployeeType" class="text-danger"></span>
+</div>
